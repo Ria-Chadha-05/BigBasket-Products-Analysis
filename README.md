@@ -10,7 +10,7 @@
 [![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C?style=flat-square)](https://matplotlib.org/)
 [![Seaborn](https://img.shields.io/badge/Seaborn-Statistical_Visualization-4C72B0?style=flat-square)](https://seaborn.pydata.org/)
 
-[Overview](#-overview) · [Features](#-key-analysis) · [Tech Stack](#-tech-stack) · [Analysis Workflow](#-analysis-workflow) · [Getting Started](#-getting-started) · [Key Insights](#-key-insights) · [Future Improvements](#-future-improvements)
+[Overview](#-overview) · [Features](#-key-analysis) · [Tech Stack](#-tech-stack) · [Analysis Workflow](#-analysis-workflow) · [Visual Insights](#-visual-insights) · [Getting Started](#-getting-started) · [Key Findings](#-key-findings) · [Future Improvements](#-future-improvements)
 
 **Dataset:** [BigBasket Entire Product List](https://www.kaggle.com/datasets/surajjha101/bigbasket-entire-product-list-28k-datapoints/data)
 
@@ -24,14 +24,14 @@
 
 The goal of this project is to understand the dataset structure, study patterns across product categories, brands, and prices, clean missing values, detect anomalies, and uncover meaningful relationships using statistical analysis and visual exploration.
 
-This analysis can act as a strong foundation for **retail analytics, pricing insights, inventory planning, and future machine learning models**.
+This analysis provides a useful foundation for **retail analytics, pricing insights, inventory planning, and future machine learning models**.
 
 ---
 
 ## ✨ Key Analysis
 
 ### 🧹 Data Cleaning & Preparation
-- Identified and handled null values
+- Identified and handled missing values
 - Removed unnecessary columns
 - Checked dataset structure and quality
 - Prepared data for analysis and visualization
@@ -100,6 +100,59 @@ Interpretation of Results
 
 ---
 
+## 📊 Visual Insights
+
+### 1) Top-selling products
+A few repeated products account for a large share of the top-selling items.
+
+![Top 10 best-selling products](assets/top_products.png)
+
+### 2) Sale price distribution
+Most products are in the lower price range, with a long right tail for expensive items.
+
+![Sale price distribution](assets/sale_price_distribution.png)
+
+### 3) Sale price outliers
+The boxplot shows many high-value outliers in the `sale_price` column.
+
+![Sale price outliers](assets/sale_price_outlier.png)
+
+### 4) Ratings distribution
+Most ratings fall between 3.7 and 4.5, indicating generally positive product feedback.
+
+![Ratings distribution](assets/ratings_distribution.png)
+
+### 5) Price vs rating
+There is almost no relationship between product price and rating.
+
+![Price vs rating](assets/price_vs_rating.png)
+
+### 6) Category-wise average sale price
+Baby Care has the highest average sale price among the categories examined.
+
+![Category average prices](assets/category_average_prices.png)
+
+### 7) Brand-wise market price comparison
+Cello shows the highest average market price among the top brands compared.
+
+![Brand market prices](assets/brand_market_prices.png)
+
+---
+
+## 🔑 Key Findings
+
+- The dataset is dominated by lower-priced products.
+- Sale price is strongly right-skewed.
+- **1,447** sale price outliers were identified using the IQR method.
+- The outlier group had a mean sale price of **1208.51** and a median of **940.0**.
+- After removing outliers, the cleaned dataset contained **17,393 rows**.
+- Product ratings are generally high, with most values between **3.7 and 4.5**.
+- Rating and sale price have almost no correlation (**-0.08**).
+- **Baby Care** has the highest average sale price among the categories examined.
+- **Cello** has the highest average market price among the top 5 brands studied.
+
+---
+
 ## 🚀 Getting Started
 
 ### 1️⃣ Clone the Repository
@@ -126,21 +179,10 @@ jupyter notebook
 Open:
 
 ```text
-EDA.ipynb
+Data Analysis.ipynb
 ```
 
 Run all cells to reproduce the analysis.
-
----
-
-## 📈 Key Insights
-
-- Explored a product catalog of **28,000+ items** across multiple grocery categories.
-- Studied pricing patterns across brands and categories.
-- Cleaned missing values to improve dataset quality.
-- Identified and removed outliers using statistical methods.
-- Visualized relationships between variables to better understand the dataset structure.
-- Built a descriptive foundation for future business or predictive analysis.
 
 ---
 
@@ -169,3 +211,8 @@ Run all cells to reproduce the analysis.
 
 ---
 
+<div align="center">
+
+*Turning raw retail data into useful insights 📊*
+
+</div>
